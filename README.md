@@ -13,7 +13,7 @@
 | Step | Open | What to inspect |
 | --- | --- | --- |
 | Watch | [3-minute demo video](https://youtu.be/qIZTElkqpZc) | The post, filing, verdict and corrected draft in one walkthrough. |
-| Try | [Live check](https://hackathon.dappgo.com/#live-check) | Password: the team name (dappgo). Choose a story, input and provider. |
+| Try | [Saved checks](https://hackathon.dappgo.com/#live-check) | The live check ran during the hackathon and was retired on 2026-11-28; the saved checks keep the real model calls and SEC evidence. |
 | Replay | [Saved check](https://hackathon.dappgo.com/#recorded-run) | No password. Expand the SEC evidence and agent trace. This is a recorded run. |
 | Audit | [Held-out benchmark report](docs/evidence/eval-v2-2026-10-27/REPORT.md#metrics) | Denominators, failures, costs and the corrected-gold disclosure. |
 

@@ -96,9 +96,7 @@ test("all new 429 states survive Pages and non-JSON / >16 KiB bodies never reach
   assert.equal(calls, before);
 });
 
-test("Pages route and Docker image include progress", () => {
-  assert.ok(JSON.parse(readFileSync(new URL("../../docs/_routes.json", import.meta.url))).include.includes("/api/progress/*"));
-  assert.ok(readFileSync(new URL("../../functions/api/progress/[id].ts", import.meta.url), "utf8").includes("onProgress as onRequest"));
+test("Docker image includes progress", () => {
   assert.match(readFileSync(new URL("../../server/live/Dockerfile", import.meta.url), "utf8"), /COPY server\/live\/server.py server\/live\/progress.py/);
 });
 

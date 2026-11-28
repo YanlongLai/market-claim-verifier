@@ -2,7 +2,7 @@
 
 Offline UI checks for the story/input matrix, provider choice, comparison and public history. The mocked endpoint tests execute the shipped JavaScript against the parsed EN/zh HTML. They do not retest OCR/ASR, call a model, fetch SEC data, or establish financial accuracy. The synthetic B/C responses exercise UI states; W3's manifest supplies the actual example content.
 
-The final source and fixture hashes are in [receipt.json](receipt.json). Input cases and mock responses remain in [the matrix runtime tests](../../test_site_examples_runtime.py) and [the form runtime tests](../../test_site_live_runtime.py). The DOM adapter is [the existing site harness](../../test_site_stamps_runtime.py).
+The final source and fixture hashes are in [receipt.json](receipt.json). Input cases and mock responses remain in [the matrix runtime tests](https://github.com/YanlongLai/market-claim-verifier/blob/b7e142e6/tests/test_site_examples_runtime.py) and [the form runtime tests](https://github.com/YanlongLai/market-claim-verifier/blob/b7e142e6/tests/test_site_live_runtime.py). The DOM adapter is [the existing site harness](../../test_site_stamps_runtime.py).
 
 | Attempt | Outcome |
 | --- | --- |

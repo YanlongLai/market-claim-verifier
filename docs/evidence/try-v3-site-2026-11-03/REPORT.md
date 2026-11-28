@@ -14,14 +14,14 @@ Merge source: `feat/w2-site` at `3ff78d32`; first parent: `feat/try-v3` at `2211
 | [docs/site/data/examples/index.json](../../../docs/site/data/examples/index.json) | Start from W2/W3 and rebuild from the catalogue and retained saved results. Missing recordings have null saved-result paths. |
 | [scripts/build_examples.py](../../../scripts/build_examples.py) | Start from W2/W3; emit notices only for pending media, remove stale ready-media notices, and reject stale notices during `--check`. |
 | [scripts/build_example_results.py](../../../scripts/build_example_results.py) | Start from W2; reuse W3's `recorded_envelope` validation/serialization so later host recordings rebuild identically. Hash the actual retained legacy text rather than the first, different W3 asset. |
-| [tests/test_site_examples_runtime.py](../../../tests/test_site_examples_runtime.py) | Keep W2's complete matrix/compare/history/race/security suite; update presentation expectations and add committed-catalogue, count, missing-save and reset-time cases. |
-| [tests/test_site_live_runtime.py](../../../tests/test_site_live_runtime.py) | Keep HEAD's r4/r5 and determinism-era result, precision, language, password and budget checks; adapt selectors and request expectations to W2. |
+| [tests/test_site_examples_runtime.py](https://github.com/YanlongLai/market-claim-verifier/blob/b7e142e6/tests/test_site_examples_runtime.py) | Keep W2's complete matrix/compare/history/race/security suite; update presentation expectations and add committed-catalogue, count, missing-save and reset-time cases. |
+| [tests/test_site_live_runtime.py](https://github.com/YanlongLai/market-claim-verifier/blob/b7e142e6/tests/test_site_live_runtime.py) | Keep HEAD's r4/r5 and determinism-era result, precision, language, password and budget checks; adapt selectors and request expectations to W2. |
 | [demo/motion/v3/hover-source.js](../../../demo/motion/v3/hover-source.js) | Regenerate using `motion_v3.hover_source`; do not hand-merge. |
 | [demo/motion/v3/preview-data.js](../../../demo/motion/v3/preview-data.js) | Regenerate using `demo/motion_v3.py --preview-only`. No host media render or voice generation. |
 | [docs/evidence/index.html](../../../docs/evidence/index.html) | Regenerate CSS/JS content-hash references. |
 | [docs/evidence/site-tour/index.html](../../../docs/evidence/site-tour/index.html) | Regenerate CSS/JS content-hash references. |
 
-HEAD's model-read-first, hostile-text, trace-collapse and saved/password/busy/budget regressions are also retained in [tests/test_site_result_order_runtime.py](../../../tests/test_site_result_order_runtime.py). W3's asset/provenance tests and the original asset/host-recorder tests remain, with merged catalogue/path expectations and notice lifecycle coverage.
+HEAD's model-read-first, hostile-text, trace-collapse and saved/password/busy/budget regressions are also retained in [tests/test_site_result_order_runtime.py](https://github.com/YanlongLai/market-claim-verifier/blob/b7e142e6/tests/test_site_result_order_runtime.py). W3's asset/provenance tests and the original asset/host-recorder tests remain, with merged catalogue/path expectations and notice lifecycle coverage.
 
 ## Rendered result order
 

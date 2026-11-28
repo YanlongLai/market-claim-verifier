@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { onRequest, onExample, onCompare, onHistory, onBudget } from "../../workers/pages/check.mjs";
 
@@ -216,14 +216,10 @@ test("history detail validates row identity and preserves failed or truncated at
   assert.equal((await onHistory({ request: request(), env })).status, 200);
 });
 
-test("Pages manifest and Function entries cover compare and both history routes", () => {
-  const routes = JSON.parse(readFileSync(new URL("../../docs/_routes.json", import.meta.url)));
-  for (const route of ["/api/check", "/api/check-example", "/api/compare", "/api/history", "/api/history/*", "/api/budget"]) {
-    assert.ok(routes.include.includes(route), route);
-  }
-  for (const [path, handler] of [["compare.ts", "onCompare"], ["history.ts", "onHistory"], ["history/[id].ts", "onHistory"]]) {
-    assert.match(readFileSync(new URL("../../functions/api/" + path, import.meta.url), "utf8"), new RegExp(handler + " as onRequest"));
-  }
+test("the retired live check ships no Pages Functions or API routes", () => {
+  // 2026-11-28: the live check is retired; the site serves saved checks only.
+  assert.equal(existsSync(new URL("../../docs/_routes.json", import.meta.url)), false);
+  assert.equal(existsSync(new URL("../../functions", import.meta.url)), false);
 });
 
 test("budget uses the same origin rule as check, compare and history", async t => {

@@ -368,6 +368,7 @@
     passwordNote: "Judges: the password is our team name; saved examples need none.",
     privacy: "Text goes to Baseten for this check; we do not save it. Anonymous rate counters expire after 10 minutes. 5 checks / 10 min.",
     recordedTitle: "Saved checks",
+    retiredNote: "The live check ran during the hackathon (Oct 27 – Nov 4, 2026) and is now retired. These saved runs show real model calls and SEC evidence.",
     savedPost: "Saved check · viral post · 28 Oct 2026", savedClaim: "Saved check · one claim",
     recordedNote: "Saved run · 28 Oct 2026 · actual model calls and SEC evidence. Available even when the live budget runs out.",
     loading: "Loading the recorded trace…", loadingFailed: "The saved trace could not load. Try refreshing the page.",
@@ -433,6 +434,7 @@
     passwordNote: "評審：密碼是我們的隊名；已儲存範例免密碼。",
     privacy: "文字會傳至 Baseten 進行查核；本站不儲存文字。匿名限流計數於 10 分鐘後刪除。每 10 分鐘限 5 次。",
     recordedTitle: "已儲存的查核",
+    retiredNote: "即時查核只在黑客松期間（2026/10/27–11/4）開放，現已關閉。以下已儲存的查核保留當時真實的模型呼叫與 SEC 證據。",
     savedPost: "已儲存查核 · 熱傳貼文 · 2026 年 10 月 28 日", savedClaim: "已儲存查核 · 單一主張",
     recordedNote: "已儲存紀錄 · 2026 年 10 月 28 日 · 真實模型呼叫與 SEC 證據。即時預算用完仍可查看。",
     loading: "正在讀取查核紀錄…", loadingFailed: "無法讀取查核紀錄，請重新整理頁面。",
@@ -2066,7 +2068,12 @@
 
   function setupLive() {
     const form = $("#live-form");
-    if (!form) return;
+    if (!form) {
+      // The live check is retired (2026-11-28): only the saved checks remain, with no /api calls.
+      $$('[data-saved-demo]').forEach(button => button.addEventListener("click", () => selectSavedDemo(button.dataset.savedDemo)));
+      if ($("#recorded-trace")) selectSavedDemo("post");
+      return;
+    }
     const input = $("#live-input"), submit = $("#live-submit"), password = $("#live-password");
     password.value = "";
     try { password.value = sessionStorage.getItem(LIVE_PASSWORD_KEY) || ""; } catch { /* Storage may be blocked. */ }
