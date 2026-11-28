@@ -370,7 +370,7 @@
     recordedTitle: "Saved checks",
     retiredNote: "The live check ran during the hackathon (Oct 27 – Nov 4, 2026) and is now retired. These saved runs show real model calls and SEC evidence.",
     savedPost: "Saved check · viral post · 28 Oct 2026", savedClaim: "Saved check · one claim",
-    recordedNote: "Saved run · 28 Oct 2026 · actual model calls and SEC evidence. Available even when the live budget runs out.",
+    recordedNote: "Saved run · 28 Oct 2026 · actual model calls and SEC evidence.",
     loading: "Loading the recorded trace…", loadingFailed: "The saved trace could not load. Try refreshing the page.",
     pending: "Muse Spark is choosing tools and checking SEC facts… 6–90 s by provider.", complete: "Check complete. The program verdict and trace are below.",
     recorded: "Recorded run", live: "Live check", mock: "Offline replay · saved result for the Apple example only",
@@ -436,7 +436,7 @@
     recordedTitle: "已儲存的查核",
     retiredNote: "即時查核只在黑客松期間（2026/10/27–11/4）開放，現已關閉。以下已儲存的查核保留當時真實的模型呼叫與 SEC 證據。",
     savedPost: "已儲存查核 · 熱傳貼文 · 2026 年 10 月 28 日", savedClaim: "已儲存查核 · 單一主張",
-    recordedNote: "已儲存紀錄 · 2026 年 10 月 28 日 · 真實模型呼叫與 SEC 證據。即時預算用完仍可查看。",
+    recordedNote: "已儲存紀錄 · 2026 年 10 月 28 日 · 真實模型呼叫與 SEC 證據。",
     loading: "正在讀取查核紀錄…", loadingFailed: "無法讀取查核紀錄，請重新整理頁面。",
     pending: "Muse Spark 正在選擇工具並比對 SEC 事實… 依供應商約需 6–90 秒。", complete: "查核完成。以下是程式裁定與執行過程。",
     recorded: "已儲存的執行紀錄", live: "即時查核", mock: "離線重播 · 僅回放已儲存的 Apple 範例",
@@ -920,7 +920,7 @@
   COPY.en.how.step3.body = "Python checks the values and their numeric tolerance.";
   COPY.zh.presentation.benchmarkDuration = "10 秒";
   COPY.zh.stamps.filingPanel = "② 申報文件";
-  COPY.zh.live.recordedNote = "已儲存紀錄 · 2026-10-28 · 真實模型呼叫與申報證據。即時預算用完仍可查看。";
+  COPY.zh.live.recordedNote = "已儲存紀錄 · 2026-10-28 · 真實模型呼叫與申報證據。";
   COPY.zh.matrix.noScript = "請啟用瀏覽器指令以選擇輸入或讀取即時歷史紀錄。下方也提供已儲存的文字查核。";
   // The static page builder imports this same dictionary through Node.
   // No DOM, provider calls or page initialization run during generation.
