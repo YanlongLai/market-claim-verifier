@@ -158,26 +158,6 @@ def test_readme_accuracy_tables_match_completed_saved_results():
                     assert f'{100 * correct / len(subset):.1f}%({correct}/{len(subset)})' in text
 
 
-def test_provider_budget_placeholders_and_meters_are_in_the_chooser():
-    yaml = (ROOT / "deploy/k8s/live-check.yaml").read_text()
-    toml = (ROOT / "workers/live/wrangler.toml").read_text()
-    for provider in ("META", "BASETEN", "FIREWORKS"):
-        for period, default in (("DAILY", "30"), ("LIFETIME", "20")):
-            name = f"{provider}_{period}_BUDGET_USD"
-            assert re.search(rf'name: {name}\s+value: "REPLACE_WITH_{provider}_{period}_CAP"', yaml)
-            assert f'{name} = "{default}"' in toml
-    for relative in ("docs/site/index.html", "docs/zh/index.html"):
-        html = (ROOT / relative).read_text()
-        chooser = html.split('<fieldset class="provider-picker">', 1)[1].split('</fieldset>', 1)[0]
-        assert re.findall(r'name="provider" value="([^"]+)"', chooser) == ['meta', 'baseten', 'fireworks']
-        assert re.findall(r'name="provider" value="([^"]+)" checked', chooser) == ['baseten']
-        assert re.findall(r'data-chart-provider="([^"]+)"', html) == ['all', 'meta', 'baseten', 'fireworks']
-        for provider in ("baseten", "fireworks", "meta"):
-            assert f'id="budget-{provider}-text"' in chooser
-            assert f'id="budget-{provider}-meter"' in chooser
-        assert 'id="live-budget-meter"' not in html
-
-
 def test_judge_password_hint_and_timeout_copy_do_not_embed_the_password():
     import subprocess
     copy = json.loads(subprocess.run(
@@ -188,5 +168,6 @@ def test_judge_password_hint_and_timeout_copy_do_not_embed_the_password():
     assert '6–90 s by provider' in copy['en']['live']['pending']
     for language in ('en', 'zh'):
         assert 'dappgo' not in copy[language]['live']['passwordNote'].lower()
-    for relative in ('README.md', 'JUDGES.md', 'docs/SUBMISSION.md'):
+    # README no longer offers the retired live check; the judging records keep the hint.
+    for relative in ('JUDGES.md', 'docs/SUBMISSION.md'):
         assert 'Password: the team name (dappgo)' in (ROOT / relative).read_text()

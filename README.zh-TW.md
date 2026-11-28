@@ -13,7 +13,7 @@
 | 步驟 | 開啟 | 檢視內容 |
 | --- | --- | --- |
 | 觀看 | [三分鐘示範影片](https://youtu.be/qIZTElkqpZc) | 依序看貼文、申報文件、判定與修正版草稿。 |
-| 試用 | [即時查核](https://hackathon.dappgo.com/zh/#live-check) | 評審密碼是我們的隊名；選擇故事、輸入與平台。 |
+| 試用 | [已儲存的查核](https://hackathon.dappgo.com/zh/#live-check) | 即時查核只在黑客松期間開放，已於 2026-11-28 關閉；已儲存的查核保留真實的模型呼叫與 SEC 證據。 |
 | 重播 | [已儲存查核](https://hackathon.dappgo.com/zh/#recorded-run) | 不需密碼；展開 SEC 證據與代理軌跡。這是已記錄執行。 |
 | 審核 | [保留測試報告](docs/evidence/eval-v2-2026-10-27/REPORT.zh-TW.md#評測指標) | 分母、失敗、費用與標準答案修正揭露。 |
 

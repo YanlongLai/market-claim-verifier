@@ -1,8 +1,7 @@
 """Offline interactions with real saved data; these do not rerun OCR/ASR."""
 import pytest
 
-from test_site_live_runtime import run_check
-from test_site_examples_runtime import SETUP
+from site_public_runtime import run_check
 
 
 @pytest.mark.parametrize("language", ["en", "zh"])
@@ -26,18 +25,6 @@ def test_provider_chart_toggle_uses_historical_data_and_survives_relocalization(
 @pytest.mark.parametrize("language", ["en", "zh"])
 def test_history_time_is_explicit_utc_with_today_yesterday_and_date_fallback(language):
     run_check(UTC_TIME, language=language)
-
-
-@pytest.mark.parametrize("language", ["en", "zh"])
-@pytest.mark.parametrize("compact_path", [False, True])
-def test_saved_file_is_discovered_even_before_manifest_pointer_is_updated(language, compact_path):
-    # The response is synthetic UI plumbing around the real frozen envelope.
-    setup = SETUP.replace("saved_result:story==='a'&&kind==='text'?'/data/examples/a-text.json':null",
-                          "saved_result:null")
-    recording = ("{receipt:'docs/evidence/example-records/20261103T170500Z/a-text/receipt.json'}"
-                 if compact_path else "{recorded_at:'2026-11-03T17:05:00Z'}")
-    setup = setup.replace("mode:'recorded'})", f"mode:'recorded',recording:{recording}}})")
-    run_check(setup + DISCOVERY, language=language)
 
 
 STEPPER = r"""
