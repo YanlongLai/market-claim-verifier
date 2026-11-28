@@ -1,5 +1,5 @@
 // Generated from docs/site/script.js; run demo/motion_v3.py to refresh.
-// Site SHA-256: f3934c2787e477f2687af8f5fb2a175f8460df1b7e2a5ec40dff6ba66d958478
+// Site SHA-256: 5377ccf1f65a8681be095d0cf1034d76a3ade73f24e443799c300815cd3ccdf8
 (function(root) {
 "use strict";
 const emptyBox = { x: 0, y: 0, width: 0, height: 0 };
